@@ -3,13 +3,13 @@
 Aplicação web Full-Stack desenvolvida como Trabalho Prático de Recuperação da Unidade Curricular de Programação de Aplicativos (SENAI SC).
 
  Aluno
-Nome: Gustavo Elias Jaensch Schutz
-Turma: DS 2026
+ * Nome: Gustavo Elias Jaensch Schutz
+ * Turma: DS 2026
 
 🚀 Tecnologias Utilizadas
-Front-end: HTML5, CSS, JavaScript 
-Back-end: Node.js, Express, Cors, MySQL2
-Banco de Dados: MySQL
+ * Front-end: HTML5, CSS, JavaScript 
+ * Back-end: Node.js, Express, Cors, MySQL2
+ * Banco de Dados: MySQL
 
  ⚙️ Passo a Passo para Executar o Projeto
 
