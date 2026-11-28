@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFlow - Gestão de Projetos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>DevFlow - Gestão de Projetos</h1>
+        <button id="btn-tema">Ativar Modo Escuro</button>
+    </header>
+
+    <main class="container">
+
+        <div id="alerta-orcamento" class="alerta">
+            Atenção: O orçamento alocado atingiu ou ultrapassou 80% do limite global!
+        </div>
+
+
+        <section class="paineis-topo">
+            <div class="card-painel">
+                <h3>Orçamento Global</h3>
+                <p>Limite: R$ 5.000,00</p>
+                <p>Total Alocado: <span id="total-alocado">R$ 0,00</span></p>
+                <p>Saldo Disponível: <span id="saldo-disponivel">R$ 5.000,00</span></p>
+            </div>
+
+            <div class="card-painel pomodoro-card">
+                <h3>Cronômetro Pomodoro</h3>
+                <div id="visor-pomodoro">25:00</div>
+                <div class="pomodoro-botoes">
+                    <button id="btn-pomodoro-iniciar">Iniciar</button>
+                    <button id="btn-pomodoro-pausar">Pausar</button>
+                    <button id="btn-pomodoro-reiniciar">Reiniciar</button>
+                </div>
+                <p>Ciclos concluídos: <span id="contador-ciclos">0</span></p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 id="form-titulo">Cadastrar Novo Projeto</h2>
+            <form id="form-projeto">
+                <input type="hidden" id="projetoId">
+
+                <div class="input-grupo">
+                    <label for="codigo">Código do Projeto (ex: PRJ-001):</label>
+                    <input type="text" id="codigo" required maxlength="20">
+                </div>
+
+                <div class="input-grupo">
+                    <label for="titulo">Título:</label>
+                    <input type="text" id="titulo" required maxlength="100">
+                </div>
+
+                <div class="input-grupo">
+                    <label for="descricao">Descrição (máx. 140 caracteres):</label>
+                    <textarea id="descricao" required maxlength="140"></textarea>
+                    <small><span id="chars-restantes">140</span> caracteres restantes</small>
+                </div>
+
+                <div class="input-grupo">
+                    <label for="orcamento">Orçamento (R$):</label>
+                    <input type="number" id="orcamento" step="0.01" required>
+                </div>
+
+                <div class="input-grupo">
+                    <label for="chave_acesso">Chave de Acesso:</label>
+                    <div class="senha-wrapper">
+                        <input type="password" id="chave_acesso" required maxlength="50">
+                        <button type="button" id="btn-olho">👁️</button>
+                    </div>
+                    <div id="barra-forca" class="barra-forca"></div>
+                </div>
+
+                <button type="submit" id="btn-salvar">Salvar Projeto</button>
+            </form>
+        </section>
+
+        <section class="tabela-section">
+            <h2>Projetos Cadastrados</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Título</th>
+                        <th>Descrição</th>
+                        <th>Orçamento</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-projetos">
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
